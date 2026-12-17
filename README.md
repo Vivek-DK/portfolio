@@ -1,4 +1,4 @@
-# 🌐 MY Portfolio
+# Portfolio
 
 A modern, responsive developer portfolio built using **React.js** to showcase projects, skills, experience, and contact information.
 
@@ -6,7 +6,7 @@ This portfolio highlights my work as a **Full Stack Web Developer** and demonstr
 
 ---
 
-## 🚀 Live Demo
+## Live Demo
 
 **Portfolio Website**  
 [https://vivekdk-portfolio.vercel.app/](https://vivekdk-portfolio.vercel.app/)
@@ -16,7 +16,7 @@ This portfolio highlights my work as a **Full Stack Web Developer** and demonstr
 
 ---
 
-## 🧰 Tech Stack
+## Tech Stack
 
 - React 19 and Vite
 - Plain CSS, one file, no UI template or component library
@@ -25,7 +25,7 @@ This portfolio highlights my work as a **Full Stack Web Developer** and demonstr
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 src/
@@ -41,13 +41,13 @@ vercel.json           Makes /about, /project and similar links work when opened 
 
 ---
 
-## 📧 Contact form
+## Contact form
 
 Messages are sent through [Web3Forms](https://web3forms.com) and arrive by email. The access key is `formKey` in `src/data.js`. It is public by design.
 
 ---
 
-## ⚙️ Installation & Setup
+## Installation & Setup
 
 ### 1. Clone the Repository
 
@@ -81,7 +81,7 @@ http://localhost:5173
 
 ---
 
-## 🏗️ Build for Production
+## Build for Production
 
 Create an optimized production build:
 
@@ -97,7 +97,7 @@ npm run preview
 
 ---
 
-## 🚀 Deployment
+## Deployment
 
 This portfolio can be deployed using **Vercel**.
 
@@ -112,7 +112,7 @@ Your portfolio will be live after the deployment is completed.
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **Vivek D K**
 
@@ -128,6 +128,6 @@ Full Stack Web Developer
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the **MIT License**.
