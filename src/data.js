@@ -125,7 +125,7 @@ export const angelicResult = {
     ['Navy Blue', '#14213D'],
     ['Black', '#0A0A0A'],
   ],
-  firstPick: 'Navy Blue',
+  firstPick: 'Beige',
   avoid: [
     ['Neon Green', '#39FF14'],
     ['Neon Yellow', '#FFFF00'],
