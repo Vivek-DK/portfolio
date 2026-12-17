@@ -56,7 +56,7 @@ export const featured = [
     ],
     stack: ['React', 'Node.js', 'Express', 'FastAPI', 'scikit-learn', 'MediaPipe', 'MongoDB', 'AWS S3', 'Socket.IO'],
     live: 'https://angelic-viv.vercel.app/',
-    code: 'https://github.com/Vivek-DK/angelic',
+    code: 'https://github.com/Vivek-DK/angelic-ai-stylist',
   },
   {
     id: 'article',
