@@ -193,7 +193,7 @@ const FacePortrait = () => {
         </p>
       </div>
       <figcaption>
-        <span>My project Angelic finds your face shape from a photo.</span>
+        <span>My project Angelic finds the colours that suit your skin tone.</span>
         <button type="button" className="text-button" onClick={press}>
           {running ? 'Skip to Angelic' : 'See how it works'}
         </button>
