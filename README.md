@@ -18,23 +18,9 @@ This portfolio highlights my work as a **Full Stack Web Developer** and demonstr
 
 ## 🧰 Tech Stack
 
-### Frontend
-- React.js
-- JavaScript (ES6+)
-- HTML5
-- CSS3
-
-### UI / Styling
-- Custom CSS
-- Responsive Layout
-
-### Development Tools
-- Vite
-- Git
-- GitHub
-- ESLint
-
-### Deployment
+- React 19 and Vite
+- Plain CSS, one file, no UI template or component library
+- Anek Latin variable font, self-hosted
 - Vercel
 
 ---
@@ -42,83 +28,22 @@ This portfolio highlights my work as a **Full Stack Web Developer** and demonstr
 ## 📂 Project Structure
 
 ```text
-PORTFOLIO/
-│
-├── public/
-│   ├── images.png
-│   └── Resume.pdf
-│
-├── src/
-│   ├── assets/
-│   │
-│   ├── Components/
-│   │   ├── Navbar.jsx
-│   │   └── Navbar.css
-│   │
-│   ├── Pages/
-│   │   ├── About/
-│   │   ├── Contact/
-│   │   ├── Experience/
-│   │   ├── Home/
-│   │   ├── Projects/
-│   │   └── Skills/
-│   │
-│   ├── App.css
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-│
-├── index.html
-├── package.json
-├── package-lock.json
-├── vite.config.js
-├── eslint.config.js
-└── README.md
+src/
+├── data.js           All text, links, projects and skills. Edit this to update the site.
+├── App.jsx           Page sections
+├── styles.css        All styles and colours
+├── distribute.js     Task-sharing rule used by the demo
+├── landmarks.js      Face landmark points for the portrait
+├── components/       Header, FacePortrait, TaskDemo, ContactForm
+└── assets/           Images
+vercel.json           Makes /about, /project and similar links work when opened directly
 ```
 
 ---
 
-## 📌 Project Sections
+## 📧 Contact form
 
-### 🏠 Home
-
-Introduces the developer with name, role, short description, and a call-to-action button.
-
-### 👤 About
-
-Provides background information about the developer, including skills, learning journey, and professional interests.
-
-### 💻 Projects
-
-Displays featured projects with descriptions, technologies used, and links to GitHub repositories or live demos.
-
-### 🛠️ Skills
-
-Shows technical skills including frontend, backend, tools, and technologies.
-
-### 💼 Experience
-
-Highlights internship experience, certifications, and practical development work.
-
-### 📧 Contact
-
-Allows recruiters or collaborators to connect through email, social links, or the contact form.
-
-### 📄 Resume
-
-Users can download the developer's resume directly from the portfolio.
-
----
-
-## ✨ Key Features
-
-- Responsive portfolio design
-- Clean and modern UI
-- Component-based React architecture
-- Separate page sections for easy navigation
-- Downloadable resume
-- Project showcase section
-- Mobile-friendly interface
+Messages are sent through [Web3Forms](https://web3forms.com) and arrive by email. The access key is `formKey` in `src/data.js`. It is public by design.
 
 ---
 
@@ -187,17 +112,6 @@ Your portfolio will be live after the deployment is completed.
 
 ---
 
-## 🔮 Future Improvements
-
-- Add project filtering
-- Add dark/light theme toggle
-- Add blog section
-- Add animations using Framer Motion
-- Add backend contact form
-- Improve SEO optimization
-
----
-
 ## 👨‍💻 Author
 
 **Vivek D K**
@@ -210,7 +124,7 @@ Full Stack Web Developer
 
 ### LinkedIn
 
-[https://github.com/Vivek-DK](https://www.linkedin.com/in/vivekdk1310/)
+[linkedin.com/in/vivekdk1310](https://www.linkedin.com/in/vivekdk1310/)
 
 ---
 
