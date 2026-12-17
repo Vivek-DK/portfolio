@@ -9,7 +9,7 @@ My personal portfolio. It shows the full-stack web apps I have built, where I ha
 ## Highlights
 
 - **Angelic demo:** scans my portrait, turns in 3D as it works, and lets you try colours that suit the skin tone it found.
-- **Task distribution demo:** switch an agent off or add tasks and see how the work is shared again. It follows the same rule as the real project.
+- **Task distribution demo:** switch an agent off or add tasks and see how the work is shared again. It follows the same rules as the real project.
 - **Skills linked to projects:** every skill points to the work where I used it.
 - **Contact form:** checks the details you enter and sends the message straight to my inbox.
 - **Responsive layout:** works on phones, tablets and desktops.
@@ -64,7 +64,7 @@ src/
   App.jsx            Page sections
   data.js            Text, links, projects and skills
   styles.css         Styles and colours
-  distribute.js      Task-sharing rule used in the demo
+  distribute.js      Task-sharing rules used in the demo
   face.js            Face geometry for the Angelic demo
   landmarks.js       Face landmark points for the portrait
   components/        Header, demos and contact form

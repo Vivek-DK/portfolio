@@ -25,8 +25,8 @@ export const internship = {
     'An admin uploads a spreadsheet of contacts, and every row reaches an agent automatically instead of being shared out by hand.',
   points: [
     'Cut manual allocation effort by more than 80%.',
-    'Wrote the round-robin distribution, which reshares every task when an agent joins or leaves.',
-    'Cleaned up real spreadsheet data, such as phone numbers Excel had turned into 9.88E+09.',
+    'Wrote the sharing rules. Uploads are split evenly, a new agent gets a share of the contacts nobody has called yet, and a leaving agent’s tasks go to the others.',
+    'Checked every spreadsheet row before import and reported problems by row number, such as phone numbers Excel had shortened to 9.88E+09.',
     'Secured the API with JWT roles for admins and agents, Joi validation and rate limiting.',
   ],
   stack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB'],
@@ -63,15 +63,15 @@ export const featured = [
     name: 'AI Article Scraper & Rewriter',
     tagline: 'Finds what already ranks for a topic, then rewrites your article to compete.',
     image: article,
-    alt: 'Article dashboard listing scraped articles, some marked as rewritten',
+    alt: 'Article page showing the original article and its AI rewrite side by side',
     story: [
       [
         'What I built',
-        'It scrapes an article, reads the top three competing pages from Google results, and asks a language model for a better version.',
+        'It searches Google for your article’s title, reads up to three competing pages, and asks a language model for a better version. You can watch each step live, then compare the original and the rewrite side by side.',
       ],
       [
         'Hard part',
-        'Free AI models fail often. Failed requests retry with growing delays, then move to a second model.',
+        'Free AI models fail often. If one is busy, the app tries it once more, then moves to the next model on its list.',
       ],
     ],
     stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Cheerio', 'OpenRouter', 'Serper'],

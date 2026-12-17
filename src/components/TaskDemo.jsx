@@ -1,9 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { distribute } from '../distribute'
+import { addTasks, rebalance } from '../distribute'
 
 const AGENTS = ['Asha', 'Ravi', 'Meera', 'John', 'Sana']
 const START = 23
 const MAX = 40
+
+const numbers = (from, count) => Array.from({ length: count }, (_, i) => from + i)
+const startShares = () => addTasks(Object.fromEntries(AGENTS.map((a) => [a, []])), numbers(1, START))
 
 const describe = (total, shares) => {
   const counts = Object.values(shares).map((s) => s.length)
@@ -14,13 +17,13 @@ const describe = (total, shares) => {
 }
 
 const TaskDemo = () => {
-  const [total, setTotal] = useState(START)
-  const [active, setActive] = useState(AGENTS)
+  const [shares, setShares] = useState(startShares)
   const [error, setError] = useState('')
   const boardRef = useRef(null)
   const places = useRef(new Map())
 
-  const shares = distribute(total, active)
+  const active = Object.keys(shares)
+  const total = Object.values(shares).flat().length
 
   // Slide each task from its old place to its new one.
   useLayoutEffect(() => {
@@ -45,7 +48,7 @@ const TaskDemo = () => {
       }
     })
     places.current = next
-  }, [total, active])
+  }, [shares])
 
   const toggle = (name) => {
     const isOn = active.includes(name)
@@ -54,19 +57,18 @@ const TaskDemo = () => {
       return
     }
     setError('')
-    setActive(AGENTS.filter((a) => (a === name ? !isOn : active.includes(a))))
+    setShares(rebalance(shares, AGENTS.filter((a) => (a === name ? !isOn : active.includes(a)))))
   }
 
   const reset = () => {
     setError('')
-    setTotal(START)
-    setActive(AGENTS)
+    setShares(startShares())
   }
 
   return (
     <div className="demo">
       <h4>Try the task distribution</h4>
-      <p className="demo-intro">Switch an agent off and their tasks move to everyone else. It follows the same rule as the real app.</p>
+      <p className="demo-intro">Switch an agent off and only their tasks move. It follows the same rules as the real app.</p>
 
       <div className="demo-board" ref={boardRef}>
         {AGENTS.map((name) => {
@@ -78,7 +80,7 @@ const TaskDemo = () => {
                 {name}
               </button>
               <div className="demo-tasks" aria-label={`${name} has ${shares[name]?.length ?? 0} tasks`} role="img">
-                {shares[name]?.map((n) => (
+                {[...(shares[name] ?? [])].sort((a, b) => a - b).map((n) => (
                   <span key={n} data-task={n}>
                     {n}
                   </span>
@@ -93,7 +95,7 @@ const TaskDemo = () => {
         {error || describe(total, shares)}
       </p>
       <div className="demo-actions">
-        <button type="button" className="button button-small" disabled={total >= MAX} onClick={() => setTotal(Math.min(total + 4, MAX))}>
+        <button type="button" className="button button-small" disabled={total >= MAX} onClick={() => setShares(addTasks(shares, numbers(total + 1, Math.min(4, MAX - total))))}>
           Add 4 tasks
         </button>
         <button type="button" className="text-button" onClick={reset}>
