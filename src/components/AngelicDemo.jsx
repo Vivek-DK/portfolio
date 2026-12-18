@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import portrait from '../assets/vivek.webp'
 import cutout from '../assets/vivek-cutout.webp'
+import shirtMask from '../assets/vivek-shirt-mask.webp'
 import { angelicResult } from '../data'
 import { CROP, VIEW_W, allPoints, drawOutline, outlinePoints, placeOnDemo, prefersStill, prepare } from '../face'
+import { drawTryOn, prepareTryOn } from '../tryOn'
 
 const SWEEP = 1000
 const OUTLINE_FROM = 1300
@@ -51,6 +53,8 @@ const AngelicDemo = ({ live }) => {
   const [picked, setPicked] = useState(firstPick)
   const photoRef = useRef(null)
   const canvasRef = useRef(null)
+  const shirtRef = useRef(null)
+  const [tryOn, setTryOn] = useState(null)
   const rafRef = useRef(0)
   const startedRef = useRef(false)
   const finishedRef = useRef(false)
@@ -151,23 +155,45 @@ const AngelicDemo = ({ live }) => {
     }
   }, [run])
 
+  // Read the photo and shirt mask once, then recolour the shirt for every pick.
+  useEffect(() => {
+    let live = true
+    prepareTryOn(cutout, shirtMask)
+      .then((state) => live && setTryOn(state))
+      .catch(() => {}) // The plain cutout stays in place.
+    return () => {
+      live = false
+    }
+  }, [])
+
   const done = phase === 'done'
   const isSuit = suits.some(([name]) => name === picked)
-  const ground = [...suits, ...avoid].find(([name]) => name === picked)[1]
+  const hex = [...suits, ...avoid].find(([name]) => name === picked)[1]
+
+  useEffect(() => {
+    if (tryOn) drawTryOn(shirtRef.current, tryOn, hex)
+  }, [tryOn, hex])
 
   return (
     <div className={done ? 'demo angelic is-done' : 'demo angelic'}>
       <h3 className="demo-title">Try Angelic’s photo analysis</h3>
-      <p className="demo-intro">It read my skin tone from this photo. Pick a colour to see it behind me.</p>
+      <p className="demo-intro">It read my skin tone from this photo. Pick a colour to try it on my shirt, the way Angelic does.</p>
 
       <div className="angelic-board">
         <div className="angelic-stage">
-          <div id="angelic-photo" className="angelic-photo" ref={photoRef} style={{ backgroundColor: ground }}>
+          <div id="angelic-photo" className="angelic-photo" ref={photoRef}>
             <div className="angelic-scene">
               <img src={portrait} alt="" style={sceneStyle} />
             </div>
-            <img className="angelic-cutout" src={cutout} alt={`Vivek in front of a ${picked} background`} loading="lazy" />
-            <canvas ref={canvasRef} aria-hidden="true" />
+            <img className="angelic-cutout" src={cutout} alt="" loading="lazy" hidden={Boolean(tryOn)} />
+            <canvas
+              ref={shirtRef}
+              className="angelic-cutout"
+              role="img"
+              aria-label={`Vivek wearing a ${picked} shirt`}
+              hidden={!tryOn}
+            />
+            <canvas ref={canvasRef} className="angelic-scan" aria-hidden="true" />
           </div>
           <p className="portrait-status">{phase === 'scanning' && 'Analyzing'}</p>
         </div>

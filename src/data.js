@@ -38,23 +38,23 @@ export const featured = [
   {
     id: 'angelic',
     name: 'Angelic',
-    tagline: 'Upload a photo and get colours and styles that suit your face.',
+    tagline: 'Upload a photo, find the colours that suit your skin, then try them on your own clothes.',
     story: [
       ['Problem', 'Fashion advice is usually generic. Angelic starts from your own skin tone and face shape.'],
       [
         'What I built',
-        'A React app, a Node.js API for accounts and history, and a separate Python service for the image analysis. It also has a styling chatbot and live notifications.',
+        'A React app, a Node.js API for accounts and saved reports, and a separate Python service for the image analysis. The results page recolours your own clothes in the browser, and a stylist chatbot answers outfit questions.',
       ],
       [
         'Hard part',
-        'The same face looks different at every distance from the camera. I centre the 36 landmarks and scale them by face height before my classifier sees them.',
+        'Making a new colour look worn, not painted on. Each pixel of the clothes keeps its own lightness, so folds and weave stay and only the colour changes. A dark jacket over a white shirt is split by lightness, so only the main garment changes.',
       ],
       [
         'Result',
         'Photos are compressed in the browser and sent straight to S3 with signed URLs, making uploads up to 70% smaller.',
       ],
     ],
-    stack: ['React', 'Node.js', 'Express', 'FastAPI', 'scikit-learn', 'MediaPipe', 'MongoDB', 'AWS S3', 'Socket.IO'],
+    stack: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'FastAPI', 'scikit-learn', 'MediaPipe', 'MongoDB', 'AWS S3', 'Socket.IO'],
     live: 'https://angelic-viv.vercel.app/',
     code: 'https://github.com/Vivek-DK/angelic-ai-stylist',
   },

@@ -8,7 +8,7 @@ My personal portfolio. It shows the full-stack web apps I have built, where I ha
 
 ## Highlights
 
-- **Angelic demo:** scans my portrait, turns in 3D as it works, and lets you try colours that suit the skin tone it found.
+- **Angelic demo:** scans my portrait, turns in 3D as it works, then lets you try each suggested colour on my shirt, using the same colour maths as Angelic's try-on.
 - **Task distribution demo:** switch an agent off or add tasks and see how the work is shared again. It follows the same rules as the real project.
 - **Skills linked to projects:** every skill points to the work where I used it.
 - **Contact form:** checks the details you enter and sends the message straight to my inbox.
@@ -21,7 +21,7 @@ The Angelic demo replays a saved result from the live app, so it does not upload
 | Project | What it does | Links |
 | --- | --- | --- |
 | Agents & Task Management System | Shares the contacts in an uploaded spreadsheet among agents automatically | [Live](https://agents-and-task-management-v1.vercel.app/), [Code](https://github.com/Vivek-DK/AgentsAndTaskManagement-v1) |
-| Angelic | Suggests colours and styles that suit your face from a photo | [Live](https://angelic-viv.vercel.app/), [Code](https://github.com/Vivek-DK/angelic-ai-stylist) |
+| Angelic | Finds the colours that suit your skin from a photo and lets you try them on your own clothes | [Live](https://angelic-viv.vercel.app/), [Code](https://github.com/Vivek-DK/angelic-ai-stylist) |
 | AI Article Scraper & Rewriter | Studies the top-ranking pages for a topic and rewrites your article to compete | [Live](https://ai-article-scraper-rewriter.vercel.app/), [Code](https://github.com/Vivek-DK/AI-Article-Scraper-Rewriter) |
 | Easy Stay | A front-end project for finding and listing holiday homes | [Live](https://viv-easystay.netlify.app/), [Code](https://github.com/Vivek-DK/Easy-Stay) |
 | Trading Bot | Places orders on the Binance Futures test network from the command line | [Code](https://github.com/Vivek-DK/trading_bot) |
@@ -66,6 +66,7 @@ src/
   styles.css         Styles and colours
   distribute.js      Task-sharing rules used in the demo
   face.js            Face geometry for the Angelic demo
+  tryOn.js           Shirt recolouring for the Angelic demo
   landmarks.js       Face landmark points for the portrait
   components/        Header, demos and contact form
   assets/            Images
